@@ -43,6 +43,7 @@ export async function initDB() {
       ALTER TABLE products ADD COLUMN IF NOT EXISTS original_price DECIMAL(10,2);
       ALTER TABLE products ADD COLUMN IF NOT EXISTS is_sale BOOLEAN DEFAULT false;
       ALTER TABLE products ADD COLUMN IF NOT EXISTS stock_left INT DEFAULT NULL;
+      ALTER TABLE products ADD COLUMN IF NOT EXISTS stock_label TEXT DEFAULT NULL;
     `);
     console.log('✅ Database initialized - products table ready');
   } catch (err) {

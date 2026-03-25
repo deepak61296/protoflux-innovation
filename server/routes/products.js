@@ -41,7 +41,7 @@ router.get('/:id', async (req, res) => {
 // POST create product (admin only)
 router.post('/', verifyAdmin, upload.single('image'), async (req, res) => {
   try {
-    const { name, description, price, original_price, discount_percent, is_limited_offer, is_featured, is_sale, stock_left, category } = req.body;
+    const { name, description, price, original_price, discount_percent, is_limited_offer, is_featured, is_sale, stock_label, category } = req.body;
     let image_url = null;
     let cloudinary_public_id = null;
 
@@ -61,9 +61,9 @@ router.post('/', verifyAdmin, upload.single('image'), async (req, res) => {
     }
 
     const dbResult = await pool.query(
-      `INSERT INTO products (name, description, price, original_price, discount_percent, is_limited_offer, is_featured, image_url, cloudinary_public_id, category, is_sale, stock_left)
+      `INSERT INTO products (name, description, price, original_price, discount_percent, is_limited_offer, is_featured, image_url, cloudinary_public_id, category, is_sale, stock_label)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *`,
-      [name, description, price, original_price || null, discount_percent || 0, is_limited_offer === 'true', is_featured === 'true', image_url, cloudinary_public_id, category, is_sale === 'true', stock_left ? parseInt(stock_left) : null]
+      [name, description, price, original_price || null, discount_percent || 0, is_limited_offer === 'true', is_featured === 'true', image_url, cloudinary_public_id, category, is_sale === 'true', stock_label || null]
     );
 
     res.status(201).json(dbResult.rows[0]);
@@ -75,7 +75,7 @@ router.post('/', verifyAdmin, upload.single('image'), async (req, res) => {
 // PUT update product (admin only)
 router.put('/:id', verifyAdmin, upload.single('image'), async (req, res) => {
   try {
-    const { name, description, price, original_price, discount_percent, is_limited_offer, is_featured, is_sale, stock_left, category } = req.body;
+    const { name, description, price, original_price, discount_percent, is_limited_offer, is_featured, is_sale, stock_label, category } = req.body;
     const existing = await pool.query('SELECT * FROM products WHERE id = $1', [req.params.id]);
     if (existing.rows.length === 0) return res.status(404).json({ error: 'Product not found' });
 
@@ -102,9 +102,9 @@ router.put('/:id', verifyAdmin, upload.single('image'), async (req, res) => {
     }
 
     const dbResult = await pool.query(
-      `UPDATE products SET name=$1, description=$2, price=$3, original_price=$4, discount_percent=$5, is_limited_offer=$6, is_featured=$7, image_url=$8, cloudinary_public_id=$9, category=$10, is_sale=$11, stock_left=$12, updated_at=NOW()
+      `UPDATE products SET name=$1, description=$2, price=$3, original_price=$4, discount_percent=$5, is_limited_offer=$6, is_featured=$7, image_url=$8, cloudinary_public_id=$9, category=$10, is_sale=$11, stock_label=$12, updated_at=NOW()
        WHERE id=$13 RETURNING *`,
-      [name, description, price, original_price || null, discount_percent || 0, is_limited_offer === 'true', is_featured === 'true', image_url, cloudinary_public_id, category, is_sale === 'true', stock_left ? parseInt(stock_left) : null, req.params.id]
+      [name, description, price, original_price || null, discount_percent || 0, is_limited_offer === 'true', is_featured === 'true', image_url, cloudinary_public_id, category, is_sale === 'true', stock_label || null, req.params.id]
     );
 
     res.json(dbResult.rows[0]);

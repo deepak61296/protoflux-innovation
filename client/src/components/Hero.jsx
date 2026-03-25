@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { FiArrowDown, FiExternalLink } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
+import { FiArrowDown, FiExternalLink, FiShoppingCart } from 'react-icons/fi';
 
 export default function Hero() {
   const cursorRef = useRef(null);
@@ -65,6 +66,14 @@ export default function Hero() {
             <FiExternalLink size={16} />
             Contact Us
           </a>
+          <Link 
+            to="/projectkits"
+            className="btn btn-primary" 
+            style={{ padding: '16px 32px', fontSize: '1.2rem', fontWeight: '800', background: '#0a0a0a', color: '#00ff88', border: '2px solid #00ff88', boxShadow: '4px 4px 0 #00ff88' }}
+          >
+            <FiShoppingCart size={20} />
+            BUY PROJECTS
+          </Link>
         </div>
       </div>
     </section>

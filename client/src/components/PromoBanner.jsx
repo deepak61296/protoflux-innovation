@@ -29,11 +29,17 @@ export default function PromoBanner() {
           <div className="promo-icon-box">
             <BsPrinterFill size={18} />
           </div>
-          <span className="promo-text-bold">PRINTEASE</span>
+          <div className="promo-text-group">
+            <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <span className="promo-text-bold">PRINTEASE</span>
+              <div className="live-indicator">
+                <span className="led-dot"></span> Live at <span style={{color: '#dc2626'}}>CU</span>
+              </div>
+            </div>
+            <span className="promo-subtext">Making campus printing hassle-free</span>
+          </div>
         </div>
-        <span className="promo-text">{settings.promo_banner_text || "Introducing PrintEase in CU! Buy a project kit from us and get a free print redeem code!"}</span>
-        <span className="promo-subtext">Making campus print simplified</span>
-        <a href="https://printease.co" target="_blank" rel="noopener noreferrer" className="promo-btn">
+        <a href="https://printease.online" target="_blank" rel="noopener noreferrer" className="promo-btn">
           TRY NOW <FiArrowRight size={14} />
         </a>
       </div>

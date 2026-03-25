@@ -12,7 +12,7 @@ export default function ProductCard({ product, style }) {
     discount_percent,
     is_limited_offer,
     is_sale,
-    stock_left,
+    stock_label,
     image_url,
     category,
   } = product;
@@ -24,6 +24,21 @@ export default function ProductCard({ product, style }) {
     `Hey! I'd like to order: *${name}* (₹${currentPrice})\n\nPlease let me know the details!`
   );
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+
+  let finalStockLabel = null;
+  if (stock_label) {
+    const trimmed = stock_label.trim();
+    if (/^\d+$/.test(trimmed)) {
+      const num = parseInt(trimmed, 10);
+      if (num === 0) {
+        finalStockLabel = "Low in stock";
+      } else {
+        finalStockLabel = `Only ${num} available`;
+      }
+    } else {
+      finalStockLabel = stock_label;
+    }
+  }
 
   return (
     <div className="product-card" style={style}>
@@ -41,11 +56,6 @@ export default function ProductCard({ product, style }) {
           )}
           {discount_percent > 0 && !is_sale && (
             <span className="badge badge-discount">SALE</span>
-          )}
-          {stock_left && stock_left > 0 && (
-            <span className="badge badge-sale" style={{ background: '#ef4444', color: 'white', border: 'none', padding: '4px 10px', fontSize: '0.75rem', fontWeight: 'bold' }}>
-              Only {stock_left} left in stock!
-            </span>
           )}
           {is_limited_offer && (
             <span className="badge badge-limited">
@@ -74,6 +84,27 @@ export default function ProductCard({ product, style }) {
             </span>
           )}
         </div>
+        {finalStockLabel && (
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            color: '#ef4444',
+            background: 'rgba(239, 68, 68, 0.1)',
+            borderLeft: '3px solid #ef4444',
+            padding: '4px 8px',
+            borderRadius: '0 4px 4px 0',
+            fontSize: '0.75rem',
+            fontWeight: '800',
+            textTransform: 'uppercase',
+            letterSpacing: '0.5px',
+            marginTop: '2px',
+            marginBottom: '16px'
+          }}>
+            <HiOutlineLightningBolt size={12} />
+            {finalStockLabel}
+          </div>
+        )}
         <a
           href={whatsappLink}
           target="_blank"

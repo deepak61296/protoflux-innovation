@@ -1463,9 +1463,8 @@
   width: 100%;
   background: linear-gradient(90deg, #fde047 0%, #facc15 100%);
   color: #0F172A;
-  overflow: hidden;
   z-index: 200;
-  height: 48px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1505,15 +1504,14 @@
   justify-content: center;
   box-shadow: 3px 3px 0 #000;
   flex-shrink: 0;
-  /* subtle continuous pulse on the box */
-  animation: logoPulseBox 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
 }
 
-@keyframes logoPulseBox {
-  0% { transform: scale(1) rotate(0deg); box-shadow: 3px 3px 0 #000; }
-  15% { transform: scale(1.1) rotate(4deg); box-shadow: 1px 1px 0 #000; }
-  30% { transform: scale(1) rotate(0deg); box-shadow: 3px 3px 0 #000; }
-  100% { transform: scale(1) rotate(0deg); box-shadow: 3px 3px 0 #000; }
+.promo-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1.1;
 }
 
 .promo-text-bold {
@@ -1525,6 +1523,33 @@
   -webkit-text-stroke: 0.5px #000;
 }
 
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 2px 6px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.led-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #dc2626; /* bright red */
+  border-radius: 50%;
+  box-shadow: 0 0 6px #dc2626;
+  animation: blinkRed 0.8s infinite alternate;
+}
+
+@keyframes blinkRed {
+  0% { opacity: 1; box-shadow: 0 0 6px #dc2626; }
+  100% { opacity: 0.2; box-shadow: 0 0 1px #dc2626; }
+}
+
 .promo-text {
   font-weight: 600;
   overflow: hidden;
@@ -1534,24 +1559,23 @@
 
 .promo-subtext {
   font-weight: 500;
-  opacity: 0.8;
+  color: #000;
   font-style: italic;
+  font-size: 0.75rem;
   flex-shrink: 0;
 }
 
 .promo-btn {
   background: #000;
   color: #fde047;
-  padding: 6px 16px;
-  border: 2px solid #000;
-  border-radius: 8px; /* matching the neo-brutalist icon box */
-  box-shadow: 3px 3px 0 #000;
+  padding: 8px 16px;
+  border-radius: 6px;
   text-decoration: none;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-left: 12px;
+  margin-left: auto;
   transition: all 0.2s ease;
   font-size: 0.75rem;
   white-space: nowrap;
@@ -1559,8 +1583,68 @@
 }
 
 .promo-btn:hover {
-  transform: translate(2px, 2px); /* compresses brutalist shadow */
-  box-shadow: 1px 1px 0 #000;
+  background: #111;
+  transform: translateY(-1px);
+}
+
+/* Mobile Responsiveness for Banner */
+@media (max-width: 600px) {
+  .promo-banner {
+    height: 60px;
+    padding: 6px 0;
+  }
+  .promo-container {
+    gap: 8px;
+    padding: 0 8px;
+  }
+  .promo-brand {
+    gap: 8px;
+    margin-right: 2px;
+  }
+  .promo-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+  .promo-icon-box > svg {
+    width: 16px;
+    height: 16px;
+  }
+  .promo-text-bold {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 0.3px #000;
+  }
+  .promo-subtext {
+    font-size: 0.65rem;
+  }
+  .promo-btn {
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    margin-left: auto;
+  }
+}
+
+body.has-banner .navbar {
+  top: 52px;
+}
+body.has-banner .hero {
+  padding-top: calc(var(--nav-height) + 52px);
+}
+body.has-banner .sale-popup-overlay {
+  padding-top: 52px;
+}
+
+@media (max-width: 600px) {
+  body.has-banner .navbar {
+    top: 60px;
+  }
+  body.has-banner .hero {
+    padding-top: calc(var(--nav-height) + 60px);
+  }
+  body.has-banner .sale-popup-overlay {
+    padding-top: 60px;
+  }
 }
 
 

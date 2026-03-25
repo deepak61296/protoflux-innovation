@@ -22,7 +22,7 @@ export default function AdminDashboard() {
     is_limited_offer: false,
     is_featured: false,
     is_sale: false,
-    stock_left: '',
+    stock_label: '',
     category: '',
   });
   const [imageFile, setImageFile] = useState(null);
@@ -85,7 +85,7 @@ export default function AdminDashboard() {
       is_limited_offer: false,
       is_featured: false,
       is_sale: false,
-      stock_left: '',
+      stock_label: '',
       category: '',
     });
     setImageFile(null);
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
       is_limited_offer: product.is_limited_offer || false,
       is_featured: product.is_featured || false,
       is_sale: product.is_sale || false,
-      stock_left: product.stock_left || '',
+      stock_label: product.stock_label || '',
       category: product.category || '',
     });
     setImageFile(null);
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
       data.append('is_limited_offer', formData.is_limited_offer);
       data.append('is_featured', formData.is_featured);
       data.append('is_sale', formData.is_sale);
-      data.append('stock_left', formData.stock_left);
+      data.append('stock_label', formData.stock_label);
       data.append('category', formData.category);
       if (imageFile) {
         data.append('image', imageFile);
@@ -485,14 +485,13 @@ export default function AdminDashboard() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Items Left in Stock (Optional)</label>
+                <label className="form-label">Custom Stock Badge Label (Optional)</label>
                 <input
-                  type="number"
+                  type="text"
                   className="form-input"
-                  placeholder="e.g. 2"
-                  min="0"
-                  value={formData.stock_left}
-                  onChange={(e) => setFormData({ ...formData, stock_left: e.target.value })}
+                  placeholder="e.g. Limited, Low in stock, or 2 in stock"
+                  value={formData.stock_label}
+                  onChange={(e) => setFormData({ ...formData, stock_label: e.target.value })}
                 />
               </div>
 
@@ -504,7 +503,16 @@ export default function AdminDashboard() {
                     checked={formData.is_featured}
                     onChange={(e) => setFormData({ ...formData, is_featured: e.target.checked })}
                   />
-                  <label htmlFor="featured"><FiStar size={14} style={{verticalAlign: 'middle', marginRight: 4}} /> Mark as Featured (show on homepage)</label>
+                  <label htmlFor="is_featured"><FiStar size={14} style={{verticalAlign: 'middle', marginRight: 4}} /> Mark as Featured</label>
+                </div>
+                <div className="form-checkbox">
+                  <input
+                    type="checkbox"
+                    id="is_limited_offer"
+                    checked={formData.is_limited_offer}
+                    onChange={(e) => setFormData({ ...formData, is_limited_offer: e.target.checked })}
+                  />
+                  <label htmlFor="is_limited_offer"><HiOutlineLightningBolt size={14} style={{verticalAlign: 'middle', marginRight: 4}} /> Mark as Limited</label>
                 </div>
               </div>
 
